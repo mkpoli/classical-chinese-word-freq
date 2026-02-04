@@ -2,7 +2,8 @@
   "name": "mkpoli/analysis",
   "version": "0.1.0",
   "deps": {
-    "moonbitlang/x": "0.4.40"
+    "moonbitlang/x": "0.4.40",
+    "moonbitlang/regexp": "0.3.4"
   },
   "readme": "README.mbt.md",
   "repository": "",

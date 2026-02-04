@@ -146,7 +146,22 @@ fn append_slice(sb : StringBuilder, s : String, start : Int, end : Int) -> Unit 
 }
 
 ///|
-pub fn is_cjk(c : Char) -> Bool {
-  let code = c.to_int()
-  code >= 0x4E00 && code <= 0x9FFF
+pub fn iter_cjk(s : String, f : (Char) -> Unit) -> Unit {
+  let re = @regexp.compile("[\\u4E00-\\u9FFF]+") catch {
+    _ => abort("Invalid regex")
+  }
+  let mut current = s[:]
+  while current.length() > 0 {
+    let res = re.execute(current)
+    if res.matched() {
+      let matched_view = res.get(0).unwrap()
+      let str = matched_view.to_string()
+      for c in str {
+        f(c)
+      }
+      current = res.after()
+    } else {
+      break
+    }
+  }
 }

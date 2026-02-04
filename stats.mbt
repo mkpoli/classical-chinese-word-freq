@@ -9,16 +9,14 @@ pub struct Stats {
 pub fn compute_stats(cleaned : String) -> Stats {
   let counts : Map[Char, Int] = {}
   let mut total_chars = 0
-  for c in cleaned {
-    if is_cjk(c) {
-      let count = match counts.get(c) {
-        Some(v) => v
-        None => 0
-      }
-      counts[c] = count + 1
-      total_chars += 1
+  iter_cjk(cleaned, fn(c) {
+    let count = match counts.get(c) {
+      Some(v) => v
+      None => 0
     }
-  }
+    counts[c] = count + 1
+    total_chars += 1
+  })
   let freqs : Array[(Char, Int)] = []
   for c, count in counts {
     freqs.push((c, count))
