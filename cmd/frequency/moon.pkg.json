@@ -1,0 +1,8 @@
+{
+  "is_main": true,
+  "import": [
+    "moonbitlang/x/fs",
+    "moonbitlang/x/sys",
+    "username/analysis"
+  ]
+}
